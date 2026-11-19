@@ -110,10 +110,10 @@ export default function Abastecimentos() {
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <h1 className="text-2xl font-semibold text-gray-800">Abastecimentos</h1>
+        <h1 className="d-titulo">Abastecimentos</h1>
         <button
           onClick={() => { setEditando(null); setModalAberto(true) }}
-          className="flex items-center justify-center gap-2 bg-primary text-white px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium hover:bg-primary-dark w-full sm:w-auto"
+          className="flex items-center justify-center gap-2 d-botao-primario px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium w-full sm:w-auto"
         >
           <Plus size={16} /> Novo Abastecimento
         </button>
@@ -137,7 +137,7 @@ export default function Abastecimentos() {
       </div>
 
       {consumo && (
-        <div className="flex items-center gap-3 bg-indigo-50 text-primary text-sm px-4 py-3 rounded-lg mb-4">
+        <div className="flex items-center gap-3 bg-castelo-claro text-primary text-sm px-4 py-3 rounded-lg mb-4">
           <Gauge size={18} />
           {consumo.consumo_medio != null ? (
             <span>
@@ -162,11 +162,11 @@ export default function Abastecimentos() {
           <p className="text-center py-8 text-gray-500 text-sm">Nenhum abastecimento encontrado.</p>
         )}
         {!carregando && (mostrarTodos ? abastecimentos : abastecimentos.slice(0, 3)).map((a) => (
-          <div key={a.id} className="bg-white border border-gray-200 rounded-xl p-4">
+          <div key={a.id} className="bg-white border border-gray-200 rounded-2xl p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="font-semibold text-gray-800">{a.maquina_codigo}</p>
-                <span className="inline-block text-xs font-medium text-primary bg-indigo-50 px-2 py-0.5 rounded-full mt-1">
+                <span className="inline-block text-xs font-medium text-primary bg-castelo-claro px-2 py-0.5 rounded-full mt-1">
                   {labelTipoCombustivel(a.tipo_combustivel)}
                 </span>
               </div>
@@ -201,7 +201,7 @@ export default function Abastecimentos() {
       </div>
 
       {/* Tabela -- só no desktop */}
-      <div className="hidden md:block bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="hidden md:block bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-200">
@@ -256,7 +256,7 @@ function BotaoVerMais({ expandido, onClick, total }) {
   return (
     <button
       onClick={onClick}
-      className="w-full text-center text-sm font-medium text-primary py-2.5 hover:bg-indigo-50 rounded-lg"
+      className="w-full text-center text-sm font-medium text-primary py-2.5 hover:bg-castelo-claro rounded-lg"
     >
       {expandido ? 'Ver menos' : `Ver mais (${total - 3} restante${total - 3 > 1 ? 's' : ''})`}
     </button>

@@ -72,10 +72,10 @@ export default function Usuarios() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800">Usuários</h1>
+        <h1 className="d-titulo">Usuários</h1>
         <button
           onClick={() => { setEditando(null); setModalAberto(true) }}
-          className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-dark"
+          className="flex items-center gap-2 d-botao-primario px-4 py-2 rounded-lg text-sm"
         >
           <Plus size={16} /> Novo Usuário
         </button>
@@ -83,7 +83,7 @@ export default function Usuarios() {
 
       {erro && <div className="bg-red-50 text-red-700 text-sm px-4 py-3 rounded-lg mb-4">{erro}</div>}
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-200">
@@ -104,7 +104,7 @@ export default function Usuarios() {
                 <td className="px-4 py-3">{u.usuario}</td>
                 <td className="px-4 py-3">
                   <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${
-                    u.papel === 'admin' ? 'bg-indigo-100 text-primary' :
+                    u.papel === 'admin' ? 'bg-castelo-claro text-primary' :
                     u.papel === 'diretor' ? 'bg-amber-100 text-amber-700' :
                     'bg-gray-100 text-gray-600'
                   }`}>

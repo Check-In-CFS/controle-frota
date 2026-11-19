@@ -73,10 +73,10 @@ export default function Fornecedores() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800">Fornecedores</h1>
+        <h1 className="d-titulo">Fornecedores</h1>
         <button
           onClick={abrirNovo}
-          className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-dark"
+          className="flex items-center gap-2 d-botao-primario px-4 py-2 rounded-lg text-sm"
         >
           <Plus size={16} /> Novo Fornecedor
         </button>
@@ -88,13 +88,13 @@ export default function Fornecedores() {
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Pesquisar"
-          className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+          className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-castelo/50 focus:border-tinta"
         />
       </div>
 
       {erro && <div className="bg-red-50 text-red-700 text-sm px-4 py-3 rounded-lg mb-4">{erro}</div>}
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-200">

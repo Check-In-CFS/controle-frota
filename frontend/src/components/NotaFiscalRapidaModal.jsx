@@ -197,7 +197,7 @@ export default function NotaFiscalRapidaModal({ maquinas, fornecedores, onClose,
           <ol className="flex items-center gap-2 mt-3" aria-label="Passos">
             {PASSOS.map((nome, i) => (
               <li key={nome} className="flex-1" aria-current={i === passo ? 'step' : undefined}>
-                <div className={`h-1.5 rounded-full ${i <= passo ? 'bg-primary' : 'bg-gray-200'}`} />
+                <div className={`h-1.5 rounded-full ${i <= passo ? 'bg-castelo' : 'bg-gray-200'}`} />
                 <span className={`block text-xs mt-1 ${i === passo ? 'text-primary font-medium' : 'text-gray-500'}`}>
                   {i + 1}. {nome}
                 </span>
@@ -212,7 +212,7 @@ export default function NotaFiscalRapidaModal({ maquinas, fornecedores, onClose,
 
             {passo === 0 && (
               <>
-                <div className="rounded-xl border border-dashed border-primary/40 bg-indigo-50/50 p-3 space-y-1">
+                <div className="rounded-xl border border-dashed border-primary/40 bg-castelo-claro/50 p-3 space-y-1">
                   <input id="foto-nota-camera" type="file" accept="image/*" capture="environment" onChange={handleFoto} className="hidden" />
                   <input id="foto-nota-galeria" type="file" accept="image/*" onChange={handleFoto} className="hidden" />
                   <div className="grid grid-cols-2 gap-2">
@@ -304,7 +304,7 @@ export default function NotaFiscalRapidaModal({ maquinas, fornecedores, onClose,
                         aria-pressed={form.tipo === t.value}
                         onClick={() => atualizar('tipo', t.value)}
                         className={`py-3 rounded-lg text-sm font-medium border ${
-                          form.tipo === t.value ? 'bg-primary text-white border-primary' : 'bg-white text-gray-700 border-gray-200'
+                          form.tipo === t.value ? 'd-botao-primario border-primary' : 'bg-white text-gray-700 border-gray-200'
                         }`}
                       >
                         {t.label}
@@ -333,7 +333,7 @@ export default function NotaFiscalRapidaModal({ maquinas, fornecedores, onClose,
                             aria-pressed={marcada}
                             onClick={() => alternarMaquina(m.id)}
                             className={`w-full flex items-center justify-between text-left px-4 py-3 rounded-lg border text-sm ${
-                              marcada ? 'border-primary bg-indigo-50 text-primary' : 'border-gray-200 text-gray-700'
+                              marcada ? 'border-primary bg-castelo-claro text-primary' : 'border-gray-200 text-gray-700'
                             }`}
                           >
                             <span>
@@ -426,7 +426,7 @@ export default function NotaFiscalRapidaModal({ maquinas, fornecedores, onClose,
             <button
               type="submit"
               disabled={salvando || importando || lendoFoto}
-              className="flex-1 bg-primary text-white py-3 rounded-lg text-sm font-semibold hover:bg-primary-dark disabled:opacity-60"
+              className="flex-1 d-botao-primario py-3 rounded-lg text-sm font-semibold disabled:opacity-60"
             >
               {passo < 2 ? 'Continuar' : salvando ? 'Lançando...' : 'Lançar nota'}
             </button>

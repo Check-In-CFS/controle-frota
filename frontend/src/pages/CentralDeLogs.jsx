@@ -16,7 +16,7 @@ import { formatarDataHora } from '../utils/formatar'
 const BADGE_ACAO = {
   criar: 'bg-green-100 text-green-700',
   atualizar: 'bg-blue-100 text-blue-700',
-  excluir: 'bg-orange-100 text-orange-700',
+  excluir: 'bg-castelo-claro text-[#6b5000]',
   excluir_permanente: 'bg-red-100 text-red-700',
   entrada_mercadoria: 'bg-green-50 text-green-700',
   retirada: 'bg-amber-50 text-amber-700',
@@ -79,7 +79,7 @@ export default function CentralDeLogs() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gray-800 mb-1">Central de Logs</h1>
+      <h1 className="d-titulo mb-1">Central de Logs</h1>
       <p className="text-gray-500 text-sm mb-6">
         Histórico de todas as ações realizadas no sistema, para rastreabilidade das alterações.
       </p>
@@ -121,7 +121,7 @@ export default function CentralDeLogs() {
 
       {erro && <div className="bg-red-50 text-red-700 text-sm px-4 py-3 rounded-lg mb-4">{erro}</div>}
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500">

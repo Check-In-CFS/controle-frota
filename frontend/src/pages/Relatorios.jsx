@@ -19,7 +19,7 @@ export default function Relatorios() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gray-800 mb-1">Central de Relatórios</h1>
+      <h1 className="d-titulo mb-1">Central de Relatórios</h1>
       <p className="text-gray-500 text-sm mb-6">
         Exporte os relatórios do sistema em PDF ou Excel.
       </p>
@@ -35,7 +35,7 @@ export default function Relatorios() {
 
 function CardRelatorio({ titulo, descricao, children }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-5">
+    <div className="bg-white border border-gray-200 rounded-2xl p-5">
       <h3 className="font-semibold text-gray-800 mb-1">{titulo}</h3>
       <p className="text-sm text-gray-500 mb-4">{descricao}</p>
       {children}

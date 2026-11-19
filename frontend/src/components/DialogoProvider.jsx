@@ -44,7 +44,7 @@ export function DialogoProvider({ children }) {
         <div role="alertdialog" aria-modal="true" aria-labelledby="dialogo-titulo" className="fixed inset-0 bg-black/30 flex items-center justify-center z-[100] p-4">
           <div className="bg-white rounded-xl shadow-xl w-full max-w-sm p-6">
             <div className="flex items-start gap-3 mb-5">
-              <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${estado.perigo ? 'bg-red-100' : 'bg-indigo-100'}`}>
+              <div className={`shrink-0 w-10 h-10 rounded-full flex items-center justify-center ${estado.perigo ? 'bg-red-100' : 'bg-castelo-claro'}`}>
                 {estado.perigo ? <AlertTriangle size={20} className="text-red-600" /> : <Info size={20} className="text-primary" />}
               </div>
               <div>
@@ -61,8 +61,8 @@ export function DialogoProvider({ children }) {
               <button
                 onClick={() => fechar(true)}
                 autoFocus
-                className={`px-4 py-2 text-sm rounded-lg text-white font-medium ${
-                  estado.perigo ? 'bg-red-600 hover:bg-red-700' : 'bg-primary hover:bg-primary-dark'
+                className={`px-4 py-2 text-sm rounded-lg font-medium ${
+                  estado.perigo ? 'text-white bg-red-600 hover:bg-red-700' : 'd-botao-primario'
                 }`}
               >
                 {estado.textoConfirmar || (estado.tipo === 'alertar' ? 'Entendi' : 'Confirmar')}

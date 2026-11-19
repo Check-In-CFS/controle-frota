@@ -27,7 +27,7 @@ import { formatarMoeda, formatarData } from '../utils/formatar'
 
 const BADGE_STATUS_PREVENTIVA = {
   vencida: 'bg-red-100 text-red-700',
-  proxima: 'bg-orange-100 text-orange-700',
+  proxima: 'bg-castelo-claro text-[#6b5000]',
   em_dia: 'bg-green-100 text-green-700',
 }
 
@@ -60,7 +60,7 @@ export default function Manutencoes() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gray-800 mb-4">Manutenções</h1>
+      <h1 className="d-titulo mb-4">Manutenções</h1>
 
       <div className="flex gap-6 border-b border-gray-200 mb-6">
         <AbaBotao label="Manutenções" ativa={aba === 'manutencoes'} onClick={() => setAba('manutencoes')} />
@@ -151,7 +151,7 @@ function AbaManutencoes({ maquinas, maquinasDisponiveis, fornecedores, abrirAoMo
         </div>
         <button
           onClick={() => { setEditando(null); setModalAberto(true) }}
-          className="flex items-center justify-center gap-2 bg-primary text-white px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium hover:bg-primary-dark w-full sm:w-auto shrink-0"
+          className="flex items-center justify-center gap-2 d-botao-primario px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium w-full sm:w-auto shrink-0"
         >
           <Plus size={16} /> Nova Manutenção
         </button>
@@ -164,11 +164,11 @@ function AbaManutencoes({ maquinas, maquinasDisponiveis, fornecedores, abrirAoMo
           <p className="text-center py-8 text-gray-500 text-sm">Nenhuma manutenção encontrada.</p>
         )}
         {!carregando && (mostrarTodos ? manutencoes : manutencoes.slice(0, 3)).map((m) => (
-          <div key={m.id} className="bg-white border border-gray-200 rounded-xl p-4">
+          <div key={m.id} className="bg-white border border-gray-200 rounded-2xl p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="font-semibold text-gray-800">{m.maquina_codigo}</p>
-                <span className="inline-block text-xs font-medium text-primary bg-indigo-50 px-2 py-0.5 rounded-full mt-1 capitalize">
+                <span className="inline-block text-xs font-medium text-primary bg-castelo-claro px-2 py-0.5 rounded-full mt-1 capitalize">
                   {m.tipo}
                 </span>
               </div>
@@ -203,7 +203,7 @@ function AbaManutencoes({ maquinas, maquinasDisponiveis, fornecedores, abrirAoMo
       </div>
 
       {/* Tabela -- só no desktop */}
-      <div className="hidden md:block bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="hidden md:block bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-200">
@@ -313,7 +313,7 @@ function AbaPreventivas({ maquinas, maquinasDisponiveis, fornecedores }) {
         </div>
         <button
           onClick={() => setModalAberto(true)}
-          className="flex items-center justify-center gap-2 bg-primary text-white px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium hover:bg-primary-dark w-full sm:w-auto shrink-0"
+          className="flex items-center justify-center gap-2 d-botao-primario px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium w-full sm:w-auto shrink-0"
         >
           <Plus size={16} /> Novo Plano
         </button>
@@ -326,7 +326,7 @@ function AbaPreventivas({ maquinas, maquinasDisponiveis, fornecedores }) {
           <p className="text-center py-8 text-gray-500 text-sm">Nenhum plano de preventiva cadastrado.</p>
         )}
         {!carregando && (mostrarTodos ? preventivas : preventivas.slice(0, 3)).map((p) => (
-          <div key={p.id} className="bg-white border border-gray-200 rounded-xl p-4">
+          <div key={p.id} className="bg-white border border-gray-200 rounded-2xl p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="font-semibold text-gray-800">{p.maquina_codigo}</p>
@@ -367,7 +367,7 @@ function AbaPreventivas({ maquinas, maquinasDisponiveis, fornecedores }) {
       </div>
 
       {/* Tabela -- só no desktop */}
-      <div className="hidden md:block bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="hidden md:block bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-200">
@@ -453,7 +453,7 @@ function BotaoVerMais({ expandido, onClick, total }) {
   return (
     <button
       onClick={onClick}
-      className="w-full text-center text-sm font-medium text-primary py-2.5 hover:bg-indigo-50 rounded-lg"
+      className="w-full text-center text-sm font-medium text-primary py-2.5 hover:bg-castelo-claro rounded-lg"
     >
       {expandido ? 'Ver menos' : `Ver mais (${total - 3} restante${total - 3 > 1 ? 's' : ''})`}
     </button>

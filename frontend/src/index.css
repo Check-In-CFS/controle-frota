@@ -1,8 +1,23 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #4f46e5;
-  --color-primary-dark: #4338ca;
+  /* "primary" deixa de ser índigo: no desktop é a tinta (texto de ação, ícones, links).
+     A ação principal (botão) usa o amarelo-segurança, como no celular. */
+  --color-primary: #1a1d21;
+  --color-primary-dark: #000000;
+
+  /* Escala de cinza quente, derivada do papel e da tinta do celular. Substitui o cinza frio
+     padrão do Tailwind em todo o sistema (gray-500 em branco mantém contraste >= 4.5:1). */
+  --color-gray-50: #faf8f3;
+  --color-gray-100: #f1ede3;
+  --color-gray-200: #e3ddcf;
+  --color-gray-300: #cdc5b3;
+  --color-gray-400: #a29b8c;
+  --color-gray-500: #66625a;
+  --color-gray-600: #4f4c46;
+  --color-gray-700: #393835;
+  --color-gray-800: #25262a;
+  --color-gray-900: #1a1d21;
 
   /* Identidade "Castelo Forte": tinta (quase preto), papel quente e amarelo-segurança de máquina pesada */
   --color-tinta: #1a1d21;
@@ -17,15 +32,58 @@
   --font-corpo: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+@layer base {
+  body { font-family: var(--font-corpo); color: var(--color-tinta); background: var(--color-papel); }
+  input[type="checkbox"], input[type="radio"] { accent-color: var(--color-tinta); }
+  /* títulos de modal e cabeçalhos de tabela falam a mesma língua do celular */
+  [role="dialog"] h2 { font-family: var(--font-titulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; font-size: 1.4rem; line-height: 1.05; }
+  table thead th { font-family: var(--font-titulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+  ::selection { background: var(--color-castelo); color: var(--color-tinta); }
+}
+
 @layer components {
   .input {
     @apply w-full border border-gray-200 rounded-lg px-3 py-2 text-sm bg-white
-           focus:outline-none focus:ring-2 focus:ring-primary/30;
+           focus:outline-none focus:border-tinta focus:ring-4 focus:ring-castelo/40;
   }
   .input[aria-invalid="true"] {
     @apply border-red-500 focus:ring-red-200;
   }
 }
+
+/* =====================================================================
+   Desktop (prefixo d-): mesma identidade do celular, em escala de mesa.
+   ===================================================================== */
+@layer components {
+  .d-titulo { font-family: var(--font-titulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.015em; line-height: 0.95; font-size: 2.4rem; color: var(--color-tinta); }
+  .d-titulo + p { margin-top: 0.6rem; }
+  .d-secao-titulo { font-family: var(--font-titulo); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 1.05rem; line-height: 1.1; color: var(--color-tinta); }
+
+  /* ação principal: amarelo-segurança com "degrau", igual ao botão do celular */
+  .d-botao-primario {
+    background: var(--color-castelo); color: var(--color-tinta); font-weight: 700;
+    box-shadow: 0 3px 0 var(--color-castelo-escuro);
+    transition: background-color .15s, transform .06s, box-shadow .06s;
+  }
+  .d-botao-primario:hover { background: #ffc418; }
+  .d-botao-primario:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--color-castelo-escuro); }
+  .d-botao-primario:focus-visible { outline: 2px solid var(--color-tinta); outline-offset: 2px; }
+  .d-botao-primario:disabled { opacity: .55; transform: none; box-shadow: 0 3px 0 var(--color-castelo-escuro); }
+
+  .d-faixa { height: 6px; background: repeating-linear-gradient(-45deg, var(--color-castelo) 0 10px, var(--color-tinta) 10px 20px); }
+
+  /* barra lateral em tinta */
+  .d-nav-item { display: flex; align-items: center; gap: 12px; padding: 9px 12px; border-radius: 10px; font-size: 0.9rem; font-weight: 500; color: rgb(255 255 255 / 0.72); transition: background-color .15s, color .15s; }
+  .d-nav-item:hover { background: rgb(255 255 255 / 0.07); color: #fff; }
+  .d-nav-item[aria-current="page"] { background: var(--color-castelo); color: var(--color-tinta); font-weight: 700; }
+  .d-nav-item:focus-visible { outline: 2px solid var(--color-castelo); outline-offset: 2px; }
+
+  /* indicador grande (Dashboard) */
+  .d-numero { font-family: var(--font-titulo); font-weight: 700; font-size: 2.1rem; line-height: 1; letter-spacing: 0.01em; }
+}
+
+/* sem animação de entrada na página: transform num ancestral prende os modais (position: fixed) */
+@media (prefers-reduced-motion: reduce) { .d-botao-primario { transition: none; } }
 
 /* Celular/tablet: área de toque mínima (~44px) nos botões que só têm ícone */
 @media (pointer: coarse) {

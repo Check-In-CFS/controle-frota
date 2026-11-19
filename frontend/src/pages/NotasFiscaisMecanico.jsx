@@ -51,11 +51,11 @@ export default function NotasFiscaisMecanico() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gray-800 mb-4">Notas Fiscais</h1>
+      <h1 className="d-titulo mb-4">Notas Fiscais</h1>
 
       <button
         onClick={() => setLancando(true)}
-        className="w-full flex items-center justify-center gap-2 bg-primary text-white py-4 rounded-xl text-base font-semibold hover:bg-primary-dark mb-5 shadow-sm"
+        className="w-full flex items-center justify-center gap-2 d-botao-primario py-4 rounded-xl text-base font-semibold mb-5 shadow-sm"
       >
         <Plus size={20} /> Lançar nota fiscal
       </button>
@@ -68,7 +68,7 @@ export default function NotasFiscaisMecanico() {
           inputMode="numeric"
           aria-label="Pesquisar por número da nota"
           placeholder="Pesquisar por número"
-          className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+          className="w-full pl-10 pr-4 py-3 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-castelo/50 focus:border-tinta"
         />
       </div>
 
@@ -87,7 +87,7 @@ export default function NotasFiscaisMecanico() {
           <li key={n.id}>
             <button
               onClick={() => setVisualizando(n)}
-              className="w-full text-left bg-white border border-gray-200 rounded-xl p-4 active:bg-gray-50"
+              className="w-full text-left bg-white border border-gray-200 rounded-2xl p-4 active:bg-gray-50"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">

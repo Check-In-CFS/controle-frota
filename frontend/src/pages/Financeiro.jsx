@@ -33,7 +33,7 @@ export default function Financeiro() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold text-gray-800 mb-1">Financeiro</h1>
+      <h1 className="d-titulo mb-1">Financeiro</h1>
       <p className="text-gray-500 text-sm mb-6">
         Gestão de custos da frota: centros de despesa, custo por máquina, por período e comparações.
       </p>
@@ -180,7 +180,7 @@ function AbaCentrosDespesa() {
             placeholder="Nome do novo centro de despesa"
             className="input"
           />
-          <button type="submit" className="flex items-center gap-1.5 px-4 bg-primary text-white rounded-lg text-sm hover:bg-primary-dark shrink-0">
+          <button type="submit" className="flex items-center gap-1.5 px-4 d-botao-primario rounded-lg text-sm shrink-0">
             <Plus size={16} /> Criar
           </button>
         </form>
@@ -193,7 +193,7 @@ function AbaCentrosDespesa() {
         Mostrar inativos
       </label>
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto max-w-2xl">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto max-w-2xl">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500">
@@ -297,7 +297,7 @@ function AbaCustoPorMaquina() {
         </label>
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500">
@@ -360,7 +360,7 @@ function AbaCustoPorMes() {
         <input type="number" inputMode="numeric" value={ano} onChange={(e) => setAno(Number(e.target.value))} className="border border-gray-200 rounded-lg px-3 py-2 text-sm" />
       </label>
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500">
@@ -417,7 +417,7 @@ function BotaoModo({ label, ativo, onClick }) {
   return (
     <button
       onClick={onClick}
-      className={`px-3 py-1.5 rounded-lg text-sm font-medium ${ativo ? 'bg-indigo-50 text-primary' : 'text-gray-500 hover:bg-gray-50'}`}
+      className={`px-3 py-1.5 rounded-lg text-sm font-medium ${ativo ? 'bg-castelo-claro text-primary' : 'text-gray-500 hover:bg-gray-50'}`}
     >
       {label}
     </button>
@@ -460,14 +460,14 @@ function ComparacaoPeriodos() {
         </div>
       </div>
 
-      <button onClick={comparar} disabled={carregando} className="px-4 py-2 bg-primary text-white rounded-lg text-sm hover:bg-primary-dark disabled:opacity-60 mb-5">
+      <button onClick={comparar} disabled={carregando} className="px-4 py-2 d-botao-primario rounded-lg text-sm disabled:opacity-60 mb-5">
         {carregando ? 'Comparando...' : 'Comparar'}
       </button>
 
       {erro && <div className="bg-red-50 text-red-700 text-sm px-4 py-2 rounded-lg mb-4 max-w-md">{erro}</div>}
 
       {dados && (
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto max-w-2xl">
+        <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto max-w-2xl">
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-gray-50 text-left text-gray-500">
@@ -532,7 +532,7 @@ function ComparacaoCentros() {
         <SeletorPeriodo dataInicio={dataInicio} dataFim={dataFim} onChangeInicio={setDataInicio} onChangeFim={setDataFim} />
       </div>
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto max-w-2xl">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto max-w-2xl">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500">

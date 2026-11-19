@@ -113,10 +113,10 @@ function NotasFiscaisGestao() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800">Notas Fiscais</h1>
+        <h1 className="d-titulo">Notas Fiscais</h1>
         <button
           onClick={() => { setEditando(null); setModalAberto(true) }}
-          className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-dark"
+          className="flex items-center gap-2 d-botao-primario px-4 py-2 rounded-lg text-sm"
         >
           <Plus size={16} /> Nova Nota Fiscal
         </button>
@@ -128,7 +128,7 @@ function NotasFiscaisGestao() {
           value={busca}
           onChange={(e) => setBusca(e.target.value)}
           placeholder="Pesquisar por número"
-          className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+          className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-castelo/50 focus:border-tinta"
         />
       </div>
 
@@ -156,7 +156,7 @@ function NotasFiscaisGestao() {
         </p>
       )}
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-200">

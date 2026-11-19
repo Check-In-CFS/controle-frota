@@ -100,7 +100,7 @@ export default function ExecutarChecklistModal({ maquina, modelo, onClose, onSav
           </div>
 
           {temPendencia && (
-            <p className="text-xs text-orange-600 bg-orange-50 px-3 py-2 rounded-lg">
+            <p className="text-xs text-castelo-escuro bg-orange-50 px-3 py-2 rounded-lg">
               Este checklist será salvo com pendência(s) sinalizada(s).
             </p>
           )}
@@ -112,7 +112,7 @@ export default function ExecutarChecklistModal({ maquina, modelo, onClose, onSav
             <button
               type="submit"
               disabled={salvando}
-              className="px-4 py-2 text-sm bg-primary text-white rounded-lg hover:bg-primary-dark disabled:opacity-60"
+              className="px-4 py-2 text-sm d-botao-primario rounded-lg disabled:opacity-60"
             >
               {salvando ? 'Salvando...' : 'Finalizar Checklist'}
             </button>

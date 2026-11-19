@@ -37,7 +37,7 @@ export default function NotaFiscalDetalheModal({ nota, centrosDespesa, onClose, 
             {onEntrada && nota.itens?.some((i) => i.quantidade > (i.quantidade_recebida || 0)) && (
               <button
                 onClick={onEntrada}
-                className="flex items-center gap-1.5 text-sm text-white bg-primary hover:bg-primary-dark px-3 py-1.5 rounded-lg"
+                className="flex items-center gap-1.5 text-sm d-botao-primario px-3 py-1.5 rounded-lg"
               >
                 <PackagePlus size={14} /> Dar entrada de mercadoria
               </button>
@@ -45,7 +45,7 @@ export default function NotaFiscalDetalheModal({ nota, centrosDespesa, onClose, 
             {onEditar && (
               <button
                 onClick={onEditar}
-                className="flex items-center gap-1.5 text-sm text-primary hover:bg-indigo-50 px-3 py-1.5 rounded-lg"
+                className="flex items-center gap-1.5 text-sm text-primary hover:bg-castelo-claro px-3 py-1.5 rounded-lg"
               >
                 <Pencil size={14} /> Editar
               </button>
@@ -62,7 +62,7 @@ export default function NotaFiscalDetalheModal({ nota, centrosDespesa, onClose, 
               <button
                 onClick={verFoto}
                 disabled={abrindoFoto}
-                className="flex items-center gap-2 text-sm font-medium text-primary border border-primary/30 rounded-lg px-4 py-2.5 hover:bg-indigo-50 disabled:opacity-60"
+                className="flex items-center gap-2 text-sm font-medium text-primary border border-primary/30 rounded-lg px-4 py-2.5 hover:bg-castelo-claro disabled:opacity-60"
               >
                 <IconeFoto size={16} /> {abrindoFoto ? 'Abrindo...' : 'Ver foto da nota'}
               </button>

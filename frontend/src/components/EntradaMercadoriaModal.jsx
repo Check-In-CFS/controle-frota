@@ -6,7 +6,7 @@ import { listarProdutos, darEntradaMercadoria } from '../services/estoque'
 import { formatarQtd } from '../utils/formatar'
 import { extrairMensagemErro } from '../services/api'
 
-const INPUT = 'border border-gray-200 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30'
+const INPUT = 'border border-gray-200 rounded-lg px-2 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-castelo/50 focus:border-tinta'
 const NOVO = 'novo'
 
 const pendente = (item) => Math.max(0, Number(item.quantidade) - Number(item.quantidade_recebida || 0))
@@ -106,7 +106,7 @@ export default function EntradaMercadoriaModal({ nota, onClose, onConcluido }) {
           {erro && <p role="alert" className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{erro}</p>}
           <div className="flex justify-end gap-3 pt-2">
             <button type="button" onClick={onClose} className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">Cancelar</button>
-            <button type="submit" disabled={salvando || marcados.length === 0} className="flex items-center gap-2 px-4 py-2 text-sm bg-primary text-white rounded-lg hover:bg-primary-dark disabled:opacity-60">
+            <button type="submit" disabled={salvando || marcados.length === 0} className="flex items-center gap-2 px-4 py-2 text-sm d-botao-primario rounded-lg disabled:opacity-60">
               <PackagePlus size={16} /> {salvando ? 'Registrando...' : `Dar entrada (${marcados.length})`}
             </button>
           </div>

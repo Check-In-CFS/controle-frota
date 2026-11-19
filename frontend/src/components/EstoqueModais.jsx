@@ -7,7 +7,7 @@ import { UNIDADES, listarMovimentos } from '../services/estoque'
 import { formatarQtd, formatarDataHora } from '../utils/formatar'
 import { extrairMensagemErro } from '../services/api'
 
-const INPUT = 'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary/30'
+const INPUT = 'w-full border border-gray-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-castelo/50 focus:border-tinta'
 
 function Casca({ titulo, onClose, children, largo = false, somenteLeitura = false }) {
   return (
@@ -29,7 +29,7 @@ function Rodape({ onClose, salvando, textoSalvar, erro }) {
       {erro && <p role="alert" className="text-sm text-red-600 bg-red-50 rounded-lg px-3 py-2">{erro}</p>}
       <div className="flex justify-end gap-3 pt-2">
         <button type="button" onClick={onClose} className="px-4 py-2 text-sm text-gray-600 hover:bg-gray-100 rounded-lg">Cancelar</button>
-        <button type="submit" disabled={salvando} className="px-4 py-2 text-sm bg-primary text-white rounded-lg hover:bg-primary-dark disabled:opacity-60">
+        <button type="submit" disabled={salvando} className="px-4 py-2 text-sm d-botao-primario rounded-lg disabled:opacity-60">
           {salvando ? 'Salvando...' : textoSalvar}
         </button>
       </div>

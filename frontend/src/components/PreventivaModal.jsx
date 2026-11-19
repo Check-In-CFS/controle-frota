@@ -122,7 +122,7 @@ export default function PreventivaModal({ maquinas, onClose, onSave }) {
             <button
               type="submit"
               disabled={salvando}
-              className="px-4 py-2 text-sm bg-primary text-white rounded-lg hover:bg-primary-dark disabled:opacity-60"
+              className="px-4 py-2 text-sm d-botao-primario rounded-lg disabled:opacity-60"
             >
               {salvando ? 'Salvando...' : 'Salvar'}
             </button>

@@ -7,7 +7,7 @@ export default function NaoEncontrada() {
       <SearchX size={44} className="text-gray-500 mb-4" />
       <h1 className="text-xl font-semibold text-gray-800">Página não encontrada</h1>
       <p className="text-sm text-gray-600 mt-1 mb-6">O endereço que você acessou não existe ou foi movido.</p>
-      <Link to="/" className="bg-primary text-white px-4 py-2.5 rounded-lg text-sm font-medium hover:bg-primary-dark">
+      <Link to="/" className="d-botao-primario px-4 py-2.5 rounded-lg text-sm font-medium">
         Voltar ao início
       </Link>
     </div>

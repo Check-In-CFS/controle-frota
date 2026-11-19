@@ -57,11 +57,11 @@ export default function Estoque() {
     <div>
       <div className="flex items-center justify-between mb-6 gap-3 flex-wrap">
         <div>
-          <h1 className="text-2xl font-semibold text-gray-800">Estoque</h1>
+          <h1 className="d-titulo">Estoque</h1>
           <p className="text-sm text-gray-500">Mercadoria que deu entrada pelas notas e aguarda retirada.</p>
         </div>
         {isAdmin && (
-          <button onClick={() => setModal({ tipo: 'produto', produto: null })} className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm hover:bg-primary-dark">
+          <button onClick={() => setModal({ tipo: 'produto', produto: null })} className="flex items-center gap-2 d-botao-primario px-4 py-2 rounded-lg text-sm">
             <Plus size={16} /> Novo produto
           </button>
         )}
@@ -77,7 +77,7 @@ export default function Estoque() {
         <div className="relative flex-1 min-w-[220px]">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" size={18} />
           <input value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Pesquisar produto (ex: farol)" aria-label="Pesquisar produto"
-            className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+            className="w-full pl-10 pr-4 py-2.5 border border-gray-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-castelo/50 focus:border-tinta" />
         </div>
         <label className="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" checked={soBaixos} onChange={(e) => setSoBaixos(e.target.checked)} /> Só estoque baixo</label>
         {isAdmin && <label className="flex items-center gap-2 text-sm text-gray-600"><input type="checkbox" checked={inativos} onChange={(e) => setInativos(e.target.checked)} /> Mostrar inativos</label>}
@@ -85,7 +85,7 @@ export default function Estoque() {
 
       {erro && <div className="bg-red-50 text-red-700 text-sm px-4 py-3 rounded-lg mb-4">{erro}</div>}
 
-      <div className="bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-200">
@@ -115,7 +115,7 @@ export default function Estoque() {
                 </td>
                 <td className="px-4 py-3 text-right whitespace-nowrap">
                   {!isDiretor && p.ativo && p.estoque_atual > 0 && (
-                    <button onClick={() => setModal({ tipo: 'retirada', produto: p })} className="inline-flex items-center gap-1 text-primary hover:bg-indigo-50 px-2 py-1 rounded-lg mr-1" title="Retirar do estoque">
+                    <button onClick={() => setModal({ tipo: 'retirada', produto: p })} className="inline-flex items-center gap-1 text-primary hover:bg-castelo-claro px-2 py-1 rounded-lg mr-1" title="Retirar do estoque">
                       <PackageMinus size={16} /> <span className="text-xs">Retirar</span>
                     </button>
                   )}

@@ -76,17 +76,17 @@ export default function Checklist() {
   return (
     <div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
-        <h1 className="text-2xl font-semibold text-gray-800">Checklist</h1>
+        <h1 className="d-titulo">Checklist</h1>
         <button
           onClick={() => setModalModelo(true)}
-          className="flex items-center justify-center gap-2 bg-primary text-white px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium hover:bg-primary-dark w-full sm:w-auto"
+          className="flex items-center justify-center gap-2 d-botao-primario px-4 py-2.5 sm:py-2 rounded-lg text-sm font-medium w-full sm:w-auto"
         >
           <Plus size={16} /> Novo Modelo
         </button>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl p-4 mb-6">
-        <h3 className="font-medium text-gray-700 mb-3">Executar checklist agora</h3>
+      <div className="bg-white border border-gray-200 rounded-2xl p-4 mb-6">
+        <h3 className="d-secao-titulo mb-3">Executar checklist agora</h3>
         <div className="flex flex-wrap gap-2">
           {maquinasDisponiveis.map((m) => (
             <button
@@ -118,7 +118,7 @@ export default function Checklist() {
           <p className="text-center py-8 text-gray-500 text-sm">Nenhum checklist registrado ainda.</p>
         )}
         {!carregando && (mostrarTodos ? execucoes : execucoes.slice(0, 3)).map((e) => (
-          <div key={e.id} className="bg-white border border-gray-200 rounded-xl p-4">
+          <div key={e.id} className="bg-white border border-gray-200 rounded-2xl p-4">
             <div className="flex items-start justify-between gap-2">
               <div>
                 <p className="font-semibold text-gray-800">{e.maquina_codigo}</p>
@@ -150,7 +150,7 @@ export default function Checklist() {
       </div>
 
       {/* Tabela -- só no desktop */}
-      <div className="hidden md:block bg-white rounded-xl border border-gray-200 overflow-hidden overflow-x-auto">
+      <div className="hidden md:block bg-white rounded-2xl border border-gray-200 overflow-hidden overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-gray-50 text-left text-gray-500 border-b border-gray-200">
@@ -206,7 +206,7 @@ function BotaoVerMais({ expandido, onClick, total }) {
   return (
     <button
       onClick={onClick}
-      className="w-full text-center text-sm font-medium text-primary py-2.5 hover:bg-indigo-50 rounded-lg"
+      className="w-full text-center text-sm font-medium text-primary py-2.5 hover:bg-castelo-claro rounded-lg"
     >
       {expandido ? 'Ver menos' : `Ver mais (${total - 3} restante${total - 3 > 1 ? 's' : ''})`}
     </button>
