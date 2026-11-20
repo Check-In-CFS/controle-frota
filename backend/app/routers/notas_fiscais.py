@@ -54,10 +54,29 @@ def _chave_itens(itens) -> list:
     return sorted((campo(i, "nome").strip(), float(campo(i, "quantidade")), float(campo(i, "valor_unitario"))) for i in itens)
 
 
+def _validar_maquinas_dos_itens(itens: list, maquinas_da_nota: list[int]) -> None:
+    """Um item só pode ir para uma máquina que está vinculada à própria nota."""
+    permitidas = set(maquinas_da_nota or [])
+    for item in itens:
+        if item.maquina_id is not None and item.maquina_id not in permitidas:
+            raise HTTPException(status_code=422, detail=f"O item '{item.nome}' está numa máquina que não foi vinculada a esta nota.")
+
+
+def _sincronizar_maquinas_dos_itens(sb, atuais: list, novos: list) -> None:
+    """Mesmos itens, só a máquina de algum mudou: atualiza no lugar (mantém o vínculo com o estoque)."""
+    def chave(i):
+        return _chave_itens([i])[0]
+    for atual, novo in zip(sorted(atuais, key=chave), sorted(novos, key=chave)):
+        if atual.get("maquina_id") != novo.maquina_id:
+            sb.table("notas_fiscais_itens").update({"maquina_id": novo.maquina_id}).eq("id", atual["id"]).execute()
+
+
 def _substituir_itens(sb, nota_id: int, itens: list) -> None:
     atuais = sb.table("notas_fiscais_itens").select("*").eq("nota_fiscal_id", nota_id).execute().data
     if _chave_itens(atuais) == _chave_itens(itens):
-        return  # nada mudou: mantém os itens (e o vínculo com o estoque) como estão
+        # os itens são os mesmos (o formulário reenvia tudo): no máximo mudou a máquina de algum
+        _sincronizar_maquinas_dos_itens(sb, atuais, itens)
+        return
     _garantir_sem_entrada(sb, nota_id)
     sb.table("notas_fiscais_itens").delete().eq("nota_fiscal_id", nota_id).execute()
     if itens:
@@ -67,6 +86,8 @@ def _substituir_itens(sb, nota_id: int, itens: list) -> None:
                 "nome": item.nome,
                 "quantidade": item.quantidade,
                 "valor_unitario": item.valor_unitario,
+                # só manda a coluna quando o item tem máquina
+                **({"maquina_id": item.maquina_id} if item.maquina_id is not None else {}),
             }
             for item in itens
         ]
@@ -138,6 +159,7 @@ def criar_nota_fiscal(nota: NotaFiscalCreate, usuario: UsuarioLogado = Depends(e
 
     for maquina_id in (nota.maquina_ids or []):
         validar_maquina_permite_lancamento(maquina_id)
+    _validar_maquinas_dos_itens(nota.itens, nota.maquina_ids)
 
     dados = nota.model_dump(mode="json", exclude={"maquina_ids", "itens"})
     resp = sb.table("notas_fiscais").insert(dados).execute()
@@ -180,12 +202,26 @@ def atualizar_nota_fiscal(nota_id: int, nota: NotaFiscalUpdate, usuario: Usuario
             raise HTTPException(status_code=404, detail="Nota fiscal não encontrada")
         dados_depois_tabela = resp.data[0]
 
+    if nota.itens is not None:
+        if nota.maquina_ids is not None:
+            maquinas_finais = nota.maquina_ids
+        else:
+            vinc = sb.table("notas_fiscais_maquinas").select("maquina_id").eq("nota_fiscal_id", nota_id).execute().data
+            maquinas_finais = [v["maquina_id"] for v in vinc]
+        _validar_maquinas_dos_itens(nota.itens, maquinas_finais)
+
     if nota.maquina_ids is not None:
         # substitui os vínculos: apaga os antigos e recria com a lista nova
         sb.table("notas_fiscais_maquinas").delete().eq("nota_fiscal_id", nota_id).execute()
         if nota.maquina_ids:
             vinculos = [{"nota_fiscal_id": nota_id, "maquina_id": mid} for mid in nota.maquina_ids]
             sb.table("notas_fiscais_maquinas").insert(vinculos).execute()
+        if nota.itens is None:
+            # tirou uma máquina da nota sem mexer nos itens: os itens dela voltam a ser "divididos"
+            itens_atuais = sb.table("notas_fiscais_itens").select("*").eq("nota_fiscal_id", nota_id).execute().data
+            for item in itens_atuais:
+                if item.get("maquina_id") is not None and item["maquina_id"] not in nota.maquina_ids:
+                    sb.table("notas_fiscais_itens").update({"maquina_id": None}).eq("id", item["id"]).execute()
 
     if nota.itens is not None:
         _substituir_itens(sb, nota_id, nota.itens)

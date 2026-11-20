@@ -15,6 +15,8 @@ class ItemNotaFiscal(BaseModel):
     nome: str = Field(..., max_length=200)
     quantidade: float = Field(..., gt=0)
     valor_unitario: float = Field(..., ge=0)
+    # máquina que usa este item: o custo dele vai inteiro para ela (vazio = dividido entre as máquinas da nota)
+    maquina_id: Optional[int] = None
 
 
 class ItemNotaFiscalOut(ItemNotaFiscal):

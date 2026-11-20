@@ -25,8 +25,8 @@ def _buscar_custos(sb, data_inicio: str, data_fim: str) -> list[dict]:
     valor, data, e -- só para notas sem máquina vinculada -- centro_despesa_id
     (o centro informado diretamente na nota).
 
-    Notas fiscais vinculadas a mais de uma máquina têm o valor rateado
-    igualmente entre elas.
+    Notas fiscais vinculadas a máquinas: cada item com máquina vai inteiro para ela; o resto
+    (itens sem máquina, frete, impostos, desconto) é dividido igualmente entre as máquinas da nota.
     """
     manutencoes = (
         sb.table("manutencoes").select("maquina_id, data, custo")
@@ -38,7 +38,7 @@ def _buscar_custos(sb, data_inicio: str, data_fim: str) -> list[dict]:
     )
     notas = (
         sb.table("notas_fiscais")
-        .select("id, data_emissao, valor_total, centro_despesa_id, notas_fiscais_maquinas(maquina_id)")
+        .select("id, data_emissao, valor_total, centro_despesa_id, notas_fiscais_maquinas(maquina_id), notas_fiscais_itens(quantidade, valor_unitario, maquina_id)")
         .gte("data_emissao", data_inicio).lte("data_emissao", data_fim).execute().data
     )
 
@@ -51,14 +51,36 @@ def _buscar_custos(sb, data_inicio: str, data_fim: str) -> list[dict]:
         vinculos = [v["maquina_id"] for v in (n.get("notas_fiscais_maquinas") or [])]
         valor = n["valor_total"] or 0
         if vinculos:
-            rateio = valor / len(vinculos)
-            for maquina_id in vinculos:
-                linhas.append({"maquina_id": maquina_id, "categoria": "nota_fiscal", "valor": rateio, "centro_despesa_id": None})
+            for maquina_id, parte in ratear_nota(valor, vinculos, n.get("notas_fiscais_itens") or []):
+                linhas.append({"maquina_id": maquina_id, "categoria": "nota_fiscal", "valor": parte, "centro_despesa_id": None})
         else:
             # nota sem máquina específica -- entra no total do centro de despesa próprio dela
             linhas.append({"maquina_id": None, "categoria": "nota_fiscal", "valor": valor, "centro_despesa_id": n["centro_despesa_id"]})
 
     return linhas
+
+
+def ratear_nota(valor_total: float, maquinas: list[int], itens: list[dict]) -> list[tuple[int, float]]:
+    """
+    Divide o valor de uma nota entre as máquinas dela, de acordo com os itens:
+    item com máquina -> o subtotal dele vai inteiro para ela; o que sobra (itens sem máquina,
+    frete, impostos, desconto) é dividido igualmente. A soma das partes é sempre o valor da nota.
+    """
+    unicas = list(dict.fromkeys(maquinas))
+    if not unicas:
+        return []
+    partes = {m: 0.0 for m in unicas}
+    atribuido = 0.0
+    for item in itens:
+        maquina = item.get("maquina_id")
+        if maquina in partes:
+            subtotal = float(item["quantidade"]) * float(item["valor_unitario"])
+            partes[maquina] += subtotal
+            atribuido += subtotal
+    resto = float(valor_total) - atribuido
+    for m in unicas:
+        partes[m] += resto / len(unicas)
+    return list(partes.items())
 
 
 def _totais_vazios() -> dict:

@@ -47,7 +47,7 @@ export default function NotaFiscalModal({ nota, maquinas, fornecedores, centrosD
         fornecedor_id: nota.fornecedor_id ?? '',
         centro_despesa_id: nota.centro_despesa_id ?? '',
         maquina_ids: idsAtuais,
-        itens: (nota.itens || []).map((i) => ({ nome: i.nome, quantidade: i.quantidade, valor_unitario: i.valor_unitario })),
+        itens: (nota.itens || []).map((i) => ({ nome: i.nome, quantidade: i.quantidade, valor_unitario: i.valor_unitario, maquina_id: i.maquina_id ?? '' })),
       })
     } else {
       setForm(VAZIO)
@@ -59,18 +59,21 @@ export default function NotaFiscalModal({ nota, maquinas, fornecedores, centrosD
   }
 
   function alternarMaquina(id) {
-    setForm((f) => ({
-      ...f,
-      maquina_ids: f.maquina_ids.includes(id)
-        ? f.maquina_ids.filter((m) => m !== id)
-        : [...f.maquina_ids, id],
-    }))
+    setForm((f) => {
+      const saiu = f.maquina_ids.includes(id)
+      return {
+        ...f,
+        maquina_ids: saiu ? f.maquina_ids.filter((m) => m !== id) : [...f.maquina_ids, id],
+        // item que era da máquina desmarcada volta a ser dividido entre as que ficaram
+        itens: saiu ? f.itens.map((i) => (String(i.maquina_id) === String(id) ? { ...i, maquina_id: '' } : i)) : f.itens,
+      }
+    })
   }
 
   // ---------- Itens da nota ----------
 
   function adicionarItem() {
-    setForm((f) => ({ ...f, itens: [...f.itens, { nome: '', quantidade: 1, valor_unitario: 0 }] }))
+    setForm((f) => ({ ...f, itens: [...f.itens, { nome: '', quantidade: 1, valor_unitario: 0, maquina_id: '' }] }))
   }
 
   function atualizarItem(index, campo, valor) {
@@ -90,6 +93,9 @@ export default function NotaFiscalModal({ nota, maquinas, fornecedores, centrosD
     0
   )
   const usaItensParaTotal = form.itens.length > 0
+  // com 2+ máquinas, cada item pode ir para uma delas (o custo do item vai inteiro para ela)
+  const maquinasDaNota = maquinas.filter((m) => form.maquina_ids.includes(m.id))
+  const escolheMaquinaPorItem = maquinasDaNota.length > 1
 
   // ---------- Fornecedor inline ----------
 
@@ -170,6 +176,7 @@ export default function NotaFiscalModal({ nota, maquinas, fornecedores, centrosD
           nome: i.nome,
           quantidade: Number(i.quantidade),
           valor_unitario: Number(i.valor_unitario),
+          maquina_id: i.maquina_id ? Number(i.maquina_id) : null,
         })),
       }
       await onSave(payload)
@@ -182,7 +189,7 @@ export default function NotaFiscalModal({ nota, maquinas, fornecedores, centrosD
 
   return (
     <Modal onClose={onClose}>
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+      <div className={`bg-white rounded-xl shadow-xl w-full ${escolheMaquinaPorItem ? 'max-w-4xl' : 'max-w-2xl'} max-h-[90vh] overflow-y-auto`}>
         <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
           <h2 className="text-lg font-semibold text-gray-800">
             {nota ? 'Editar Nota Fiscal' : 'Nova Nota Fiscal'}
@@ -337,10 +344,11 @@ export default function NotaFiscalModal({ nota, maquinas, fornecedores, centrosD
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="bg-gray-50 text-left text-gray-500">
-                        <th className="px-3 py-2 font-medium">Nome</th>
+                        <th className="px-3 py-2 font-medium min-w-[220px]">Nome</th>
                         <th className="px-3 py-2 font-medium w-24">Qtd.</th>
                         <th className="px-3 py-2 font-medium w-32">Vlr. Unit. (R$)</th>
                         <th className="px-3 py-2 font-medium w-32">Subtotal</th>
+                        {escolheMaquinaPorItem && <th className="px-3 py-2 font-medium w-44">Máquina</th>}
                         <th className="px-3 py-2 w-10"></th>
                       </tr>
                     </thead>
@@ -378,6 +386,19 @@ export default function NotaFiscalModal({ nota, maquinas, fornecedores, centrosD
                           <td className="px-3 py-1.5 text-gray-600">
                             {formatarMoeda((Number(item.quantidade) || 0) * (Number(item.valor_unitario) || 0))}
                           </td>
+                          {escolheMaquinaPorItem && (
+                            <td className="px-3 py-1.5">
+                              <select
+                                value={item.maquina_id ?? ''}
+                                onChange={(e) => atualizarItem(i, 'maquina_id', e.target.value)}
+                                className="input py-1"
+                                aria-label={`Máquina do item ${item.nome || i + 1}`}
+                              >
+                                <option value="">Todas (dividir)</option>
+                                {maquinasDaNota.map((m) => <option key={m.id} value={m.id}>{m.codigo}</option>)}
+                              </select>
+                            </td>
+                          )}
                           <td className="px-3 py-1.5">
                             <button type="button" onClick={() => removerItem(i)} className="text-gray-500 hover:text-red-600" aria-label="Excluir" title="Excluir">
                               <Trash2 size={14} />
