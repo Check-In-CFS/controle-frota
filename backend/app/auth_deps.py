@@ -29,10 +29,11 @@ def consultar_usuario(usuario_id: int):
 
 
 class UsuarioLogado:
-    def __init__(self, id: int, usuario: str, papel: str):
+    def __init__(self, id: int, usuario: str, papel: str, lembrar: bool = False):
         self.id = id
         self.usuario = usuario
         self.papel = papel
+        self.lembrar = lembrar  # sessão "manter conectado" (renovável)
 
 
 def obter_usuario_atual(authorization: Optional[str] = Header(None)) -> UsuarioLogado:
@@ -57,7 +58,10 @@ def obter_usuario_atual(authorization: Optional[str] = Header(None)) -> UsuarioL
         raise HTTPException(status_code=401, detail="Sessão inválida, faça login novamente")
 
     # o papel vale o do BANCO: se o admin rebaixou o usuário, o token antigo não mantém o poder
-    return UsuarioLogado(id=usuario_id, usuario=payload["usuario"], papel=atual.get("papel") or payload["papel"])
+    return UsuarioLogado(
+        id=usuario_id, usuario=payload["usuario"], papel=atual.get("papel") or payload["papel"],
+        lembrar=bool(payload.get("lembrar")),
+    )
 
 
 def exigir_admin(usuario: UsuarioLogado = Depends(obter_usuario_atual)) -> UsuarioLogado:

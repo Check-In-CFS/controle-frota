@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Castle, Eye, EyeOff } from 'lucide-react'
 import { useAuth } from '../services/auth'
+import { ehCelular } from '../utils/dispositivo'
 
 export default function Login() {
   const { login, entrarComoObservador } = useAuth()
@@ -10,6 +11,8 @@ export default function Login() {
   const [usuario, setUsuario] = useState('')
   const [senha, setSenha] = useState('')
   const [mostrarSenha, setMostrarSenha] = useState(false)
+  // no celular do mecânico vem marcado; no computador (mais gente usa) vem desmarcado
+  const [lembrar, setLembrar] = useState(() => ehCelular())
   const [erro, setErro] = useState(() => {
     try {
       if (sessionStorage.getItem('sessaoExpirada')) {
@@ -26,7 +29,7 @@ export default function Login() {
     setErro(null)
     setEntrando(true)
     try {
-      await login(usuario, senha)
+      await login(usuario, senha, lembrar)
       navigate('/')
     } catch (err) {
       setErro(err.response?.data?.detail || 'Usuário ou senha inválidos')
@@ -89,6 +92,19 @@ export default function Login() {
                 {mostrarSenha ? <EyeOff size={22} /> : <Eye size={22} />}
               </button>
             </div>
+          </label>
+
+          <label className="flex items-center gap-3 min-h-[44px] cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={lembrar}
+              onChange={(e) => setLembrar(e.target.checked)}
+              className="w-6 h-6 shrink-0"
+            />
+            <span className="text-[16px] font-semibold text-tinta">
+              Manter conectado neste aparelho
+              <span className="block text-[14px] font-normal text-[#5b5f66]">Não pede a senha de novo. Não marque em computador compartilhado.</span>
+            </span>
           </label>
 
           <button type="submit" disabled={entrando} className="m-botao m-botao-primario !mt-6">

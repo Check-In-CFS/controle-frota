@@ -27,6 +27,7 @@ BLOQUEIO_MINUTOS = 15
 class LoginPayload(BaseModel):
     usuario: str
     senha: str
+    lembrar: bool = False  # "manter conectado neste aparelho"
 
 
 class LoginResponse(BaseModel):
@@ -73,13 +74,29 @@ def login(payload: LoginPayload):
     if usuario_db.get("tentativas_falhas", 0) > 0 or usuario_db.get("bloqueado_ate"):
         sb.table("usuarios").update({"tentativas_falhas": 0, "bloqueado_ate": None}).eq("id", usuario_db["id"]).execute()
 
-    token = criar_token(usuario_db["id"], usuario_db["usuario"], usuario_db["papel"])
+    token = criar_token(usuario_db["id"], usuario_db["usuario"], usuario_db["papel"], lembrar=payload.lembrar)
     return LoginResponse(
         token=token,
         usuario=usuario_db["usuario"],
         nome=usuario_db["nome"],
         papel=usuario_db["papel"],
     )
+
+
+class RenovarResponse(BaseModel):
+    token: str
+
+
+@router.post("/renovar", response_model=RenovarResponse)
+def renovar_sessao(usuario: UsuarioLogado = Depends(obter_usuario_atual)):
+    """
+    Troca um token válido por um novo, com o prazo cheio de novo (sessão deslizante).
+    Só para sessões "manter conectado": a sessão comum do computador continua expirando em 12 h.
+    O usuário já foi conferido no banco (ativo, papel atual) pela dependency.
+    """
+    if not usuario.lembrar:
+        raise HTTPException(status_code=403, detail="Esta sessão não é renovável. Entre novamente.")
+    return RenovarResponse(token=criar_token(usuario.id, usuario.usuario, usuario.papel, lembrar=True))
 
 
 class MeResponse(BaseModel):

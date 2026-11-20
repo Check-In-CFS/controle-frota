@@ -96,3 +96,51 @@ def test_ip_forjado_no_inicio_do_cabecalho_nao_burla_o_limite(client, monkeypatc
 def test_cadastro_publico_nao_existe_mais(client):
     r = client.post("/auth/registrar", json={"nome": "x", "usuario": "x", "senha": "123456"})
     assert r.status_code in (404, 405)
+
+
+# ---------- "manter conectado" (celular) ----------
+
+def _validade_em_horas(token):
+    import os
+    dados = jwt.decode(token, os.environ["JWT_SECRET"], algorithms=[JWT_ALGORITHM])
+    return (dados["exp"] - dados["iat"]) / 3600, dados
+
+
+def test_login_comum_vale_12_horas(client, banco, usuario_db):
+    banco.tabelas["usuarios"] = [usuario_db]
+    token = client.post("/auth/login", json={"usuario": "fulano", "senha": "senha-certa"}).json()["token"]
+    horas, dados = _validade_em_horas(token)
+    assert horas == 12 and "lembrar" not in dados
+
+
+def test_manter_conectado_vale_30_dias(client, banco, usuario_db):
+    banco.tabelas["usuarios"] = [usuario_db]
+    token = client.post("/auth/login", json={"usuario": "fulano", "senha": "senha-certa", "lembrar": True}).json()["token"]
+    horas, dados = _validade_em_horas(token)
+    assert horas == 30 * 24 and dados["lembrar"] is True
+
+
+def test_renovar_sessao_lembrada_devolve_token_novo_de_30_dias(client):
+    from app.auth_utils import criar_token
+    antigo = criar_token(7, "fulano", "mecanico", lembrar=True)
+    r = client.post("/auth/renovar", headers={"Authorization": f"Bearer {antigo}"})
+    assert r.status_code == 200
+    horas, dados = _validade_em_horas(r.json()["token"])
+    assert horas == 30 * 24 and dados["lembrar"] is True and dados["sub"] == "7"
+
+
+def test_sessao_comum_nao_e_renovavel(client):
+    assert client.post("/auth/renovar", headers=cabecalho("mecanico")).status_code == 403
+
+
+def test_renovar_exige_token_valido(client):
+    assert client.post("/auth/renovar").status_code == 401
+
+
+def test_usuario_desativado_nao_renova(client, monkeypatch):
+    # celular perdido: o admin desativa o usuário e a sessão de 30 dias deixa de valer
+    from app import auth_deps
+    from app.auth_utils import criar_token
+    monkeypatch.setattr(auth_deps, "consultar_usuario", lambda uid: {"ativo": False, "papel": "mecanico"})
+    token = criar_token(7, "fulano", "mecanico", lembrar=True)
+    assert client.post("/auth/renovar", headers={"Authorization": f"Bearer {token}"}).status_code == 401

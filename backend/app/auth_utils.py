@@ -6,6 +6,10 @@ import jwt
 
 JWT_ALGORITHM = "HS256"
 JWT_EXPIRA_HORAS = 12
+# "Manter conectado" (celular do mecânico): vale 30 dias e é renovado sempre que o app abre,
+# então quem usa o app ao menos uma vez por mês não precisa digitar a senha de novo.
+# Perdeu o celular / saiu da empresa: o admin desativa o usuário e o acesso cai na hora.
+JWT_LEMBRAR_DIAS = 30
 
 
 SEGREDO_MINIMO = 32
@@ -24,15 +28,18 @@ def verificar_senha(senha: str, senha_hash: str) -> bool:
     return bcrypt.checkpw(senha.encode(), senha_hash.encode())
 
 
-def criar_token(usuario_id: int, usuario: str, papel: str) -> str:
+def criar_token(usuario_id: int, usuario: str, papel: str, lembrar: bool = False) -> str:
     agora = datetime.now(timezone.utc)
+    validade = timedelta(days=JWT_LEMBRAR_DIAS) if lembrar else timedelta(hours=JWT_EXPIRA_HORAS)
     payload = {
         "sub": str(usuario_id),
         "usuario": usuario,
         "papel": papel,
         "iat": agora,
-        "exp": agora + timedelta(hours=JWT_EXPIRA_HORAS),
+        "exp": agora + validade,
     }
+    if lembrar:
+        payload["lembrar"] = True
     secret = os.environ["JWT_SECRET"]
     return jwt.encode(payload, secret, algorithm=JWT_ALGORITHM)
 
