@@ -36,7 +36,7 @@ export default function LancarNota() {
   const [fornecedorLido, setFornecedorLido] = useState(null)
   const [fornecedorNovo, setFornecedorNovo] = useState(null) // fornecedor cadastrado automaticamente a partir da foto
 
-  const [maquinaId, setMaquinaId] = useState('')
+  const [maquinaIds, setMaquinaIds] = useState([]) // a mesma nota pode ser de várias máquinas
   const [motivo, setMotivo] = useState('')
   const [detalhe, setDetalhe] = useState('')
 
@@ -112,7 +112,7 @@ export default function LancarNota() {
     e.preventDefault()
     setErro(null)
     if (!arquivoUrl && !lendo) return setErro('Tire a foto da nota para continuar.')
-    if (!maquinaId) return setErro('Selecione a máquina.')
+    if (!maquinaIds.length) return setErro('Selecione pelo menos uma máquina.')
     if (!motivo) return setErro('Escolha o motivo.')
     setPasso(1)
     window.scrollTo({ top: 0 })
@@ -141,7 +141,7 @@ export default function LancarNota() {
         centro_despesa_id: null,
         arquivo_url: arquivoUrl,
         observacoes: montarObservacaoComMotivo(motivo, detalhe),
-        maquina_ids: [Number(maquinaId)],
+        maquina_ids: maquinaIds.map(Number),
         itens: itens.map((i) => ({ nome: i.nome, quantidade: Number(i.quantidade), valor_unitario: Number(i.valor_unitario) })),
       })
       setLancada(nota)
@@ -154,11 +154,13 @@ export default function LancarNota() {
 
   function novaNota() {
     setPasso(0); setLancada(null); setFotoUrl(null); setArquivoUrl(''); setAvisoFoto(null); setFornecedorLido(null); setFornecedorNovo(null)
-    setMaquinaId(''); setMotivo(''); setDetalhe(''); setItens([]); setErro(null)
+    setMaquinaIds([]); setMotivo(''); setDetalhe(''); setItens([]); setErro(null)
     setDados({ numero: '', serie: '1', data_emissao: HOJE, fornecedor_id: '', tipo: 'peca', valor_total: '' })
   }
 
-  const maquinaEscolhida = maquinas.find((m) => String(m.id) === String(maquinaId))
+  const codigosEscolhidos = maquinas.filter((m) => maquinaIds.some((id) => String(id) === String(m.id))).map((m) => m.codigo).join(', ')
+  const alternarMaquina = (id) =>
+    setMaquinaIds((atual) => (atual.some((x) => String(x) === String(id)) ? atual.filter((x) => String(x) !== String(id)) : [...atual, id]))
 
   return (
     <div ref={raizRef} className="m-app">
@@ -174,7 +176,7 @@ export default function LancarNota() {
         <main className="flex-1 flex flex-col items-center justify-center text-center px-6 gap-2 m-entrada">
           <span className="w-24 h-24 rounded-full bg-sucesso text-white flex items-center justify-center mb-2"><CheckCircle2 size={56} strokeWidth={2.2} /></span>
           <h1 className="m-titulo text-4xl">Nota lançada!</h1>
-          <p className="text-[#5b5f66] text-lg">Nota {lancada.numero}/{lancada.serie} · {maquinaEscolhida?.codigo}</p>
+          <p className="text-[#5b5f66] text-lg">Nota {lancada.numero}/{lancada.serie} · {codigosEscolhidos}</p>
           <div className="w-full max-w-sm mt-8 space-y-3">
             <button onClick={novaNota} className="m-botao m-botao-primario">Lançar outra nota</button>
             <Link to="/celular" className="m-botao m-botao-contorno">Voltar ao início</Link>
@@ -214,8 +216,9 @@ export default function LancarNota() {
                 {avisoFoto && <p className="m-ajuda">{avisoFoto}</p>}
               </Secao>
 
-              <Secao numero={2} titulo="Máquina" obrigatorio>
-                <ListaMaquinas maquinas={maquinas} escolhida={maquinaId} onEscolher={setMaquinaId} />
+              <Secao numero={2} titulo="Máquinas" obrigatorio>
+                <p className="m-ajuda !mt-0 mb-3">Toque em todas as máquinas que vão usar o que está na nota. Toque de novo para desmarcar.</p>
+                <ListaMaquinas maquinas={maquinas} multipla escolhidas={maquinaIds} onEscolher={alternarMaquina} />
               </Secao>
 
               <Secao numero={3} titulo="Motivo" obrigatorio>
@@ -303,7 +306,7 @@ export default function LancarNota() {
 
               <div className="rounded-2xl bg-tinta text-white p-4">
                 <p className="m-titulo text-lg text-castelo mb-2">Resumo</p>
-                <p><span className="text-white/60">Máquina</span> · <strong>{maquinaEscolhida?.codigo}</strong></p>
+                <p><span className="text-white/60">{maquinaIds.length > 1 ? 'Máquinas' : 'Máquina'}</span> · <strong>{codigosEscolhidos}</strong></p>
                 <p className="mt-0.5"><span className="text-white/60">Motivo</span> · <strong>{motivo}</strong>{detalhe.trim() ? ` — ${detalhe.trim()}` : ''}</p>
               </div>
             </form>
