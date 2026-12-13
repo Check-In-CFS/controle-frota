@@ -7,4 +7,4 @@ Os arquivos são idempotentes (`if not exists`): rodar de novo não estraga nada
 | Arquivo | Situação |
 |---|---|
 | `2026-11-19_estoque.sql` | aplicado em 19/11/2026 |
-| `2026-11-20_item_por_maquina.sql` | **pendente** |
+| `2026-11-20_item_por_maquina.sql` | aplicado em 13/12/2026 |
