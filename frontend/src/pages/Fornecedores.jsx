@@ -1,4 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { Search, Plus, Pencil, Trash2 } from 'lucide-react'
 import { api } from '../services/api'
 import FornecedorModal from '../components/FornecedorModal'
@@ -10,6 +11,7 @@ import Carregando from '../components/Carregando'
 export default function Fornecedores() {
   const { isAdmin, isDiretor, isMecanico } = useAuth()
   const { confirmar } = useDialogo()
+  const navigate = useNavigate()
   const [fornecedores, setFornecedores] = useState([])
   const [busca, setBusca] = useState('')
   const [carregando, setCarregando] = useState(true)
@@ -114,13 +116,18 @@ export default function Fornecedores() {
               <tr><td colSpan={6} className="text-center py-8 text-gray-500">Nenhum fornecedor encontrado.</td></tr>
             )}
             {!carregando && fornecedores.map((f) => (
-              <tr key={f.id} className="border-b border-gray-100 last:border-0 hover:bg-gray-50/50">
+              <tr
+                key={f.id}
+                onClick={() => navigate(`/notas-fiscais?fornecedor=${f.id}`)}
+                title="Ver notas deste fornecedor"
+                className="border-b border-gray-100 last:border-0 hover:bg-gray-50 cursor-pointer"
+              >
                 <td className="px-4 py-3 font-medium text-gray-700">{f.nome}</td>
                 <td className="px-4 py-3">{formatarCnpj(f.cnpj)}</td>
                 <td className="px-4 py-3">{formatarTelefone(f.telefone)}</td>
                 <td className="px-4 py-3">{f.email || '—'}</td>
                 <td className="px-4 py-3">{f.contato || '—'}</td>
-                <td className="px-4 py-3 text-right">
+                <td className="px-4 py-3 text-right" onClick={(e) => e.stopPropagation()}>
                   <button onClick={() => abrirEdicao(f)} className="text-gray-500 hover:text-primary mr-3" aria-label="Editar" title="Editar">
                     <Pencil size={16} />
                   </button>

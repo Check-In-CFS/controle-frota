@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useSearchParams } from 'react-router-dom'
 import { Search, Plus, Pencil, Trash2 } from 'lucide-react'
 import { listarMaquinas, listarCentrosDespesa } from '../services/maquinas'
 import { api, extrairMensagemErro } from '../services/api'
@@ -18,6 +18,7 @@ function NotasFiscaisGestao() {
   const { isAdmin, isDiretor } = useAuth()
   const { confirmar } = useDialogo()
   const location = useLocation()
+  const [searchParams] = useSearchParams()
   const [notas, setNotas] = useState([])
   const [maquinas, setMaquinas] = useState([])
   const [maquinasDisponiveis, setMaquinasDisponiveis] = useState([])
@@ -29,6 +30,8 @@ function NotasFiscaisGestao() {
   const [busca, setBusca] = useState('')
   const [tipo, setTipo] = useState('')
   const [maquinaId, setMaquinaId] = useState('')
+  // vindo da tela de Fornecedores (/notas-fiscais?fornecedor=ID) já abre filtrado
+  const [fornecedorId, setFornecedorId] = useState(searchParams.get('fornecedor') || '')
   const [dataInicio, setDataInicio] = useState('')
   const [dataFim, setDataFim] = useState('')
 
@@ -61,6 +64,7 @@ function NotasFiscaisGestao() {
         busca: busca || undefined,
         tipo: tipo || undefined,
         maquina_id: maquinaId || undefined,
+        fornecedor_id: fornecedorId || undefined,
         data_inicio: dataInicio || undefined,
         data_fim: dataFim || undefined,
       })
@@ -68,7 +72,7 @@ function NotasFiscaisGestao() {
     } finally {
       setCarregando(false)
     }
-  }, [busca, tipo, maquinaId, dataInicio, dataFim])
+  }, [busca, tipo, maquinaId, fornecedorId, dataInicio, dataFim])
 
   useEffect(() => {
     const timer = setTimeout(carregar, 300)
@@ -136,6 +140,8 @@ function NotasFiscaisGestao() {
         <FiltroSelect label="Tipo" value={tipo} onChange={setTipo} opcoes={TIPOS_NOTA} />
         <FiltroSelect label="Máquina" value={maquinaId} onChange={setMaquinaId}
           opcoes={maquinas.map((m) => ({ value: m.id, label: m.codigo }))} />
+        <FiltroSelect label="Fornecedor" value={fornecedorId} onChange={setFornecedorId}
+          opcoes={fornecedores.map((f) => ({ value: String(f.id), label: f.nome }))} />
         <label className="flex flex-col gap-1">
           <span className="text-xs text-gray-500">Período de</span>
           <input type="date" value={dataInicio} onChange={(e) => setDataInicio(e.target.value)}

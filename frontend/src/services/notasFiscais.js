@@ -27,6 +27,7 @@ export async function listarNotasFiscais(filtros = {}) {
   const params = {}
   if (filtros.tipo) params.tipo = filtros.tipo
   if (filtros.maquina_id) params.maquina_id = filtros.maquina_id
+  if (filtros.fornecedor_id) params.fornecedor_id = filtros.fornecedor_id
   if (filtros.centro_despesa_id) params.centro_despesa_id = filtros.centro_despesa_id
   if (filtros.data_inicio) params.data_inicio = filtros.data_inicio
   if (filtros.data_fim) params.data_fim = filtros.data_fim

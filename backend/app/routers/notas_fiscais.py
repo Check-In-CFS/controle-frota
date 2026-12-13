@@ -99,11 +99,12 @@ def listar_notas_fiscais(
     tipo: Optional[str] = None,
     maquina_id: Optional[int] = None,
     centro_despesa_id: Optional[int] = None,
+    fornecedor_id: Optional[int] = None,
     data_inicio: Optional[date] = None,
     data_fim: Optional[date] = None,
     busca: Optional[str] = None,
 ):
-    """Filtros equivalentes à tela: Pesquisar, Tipo, Máquina, Centro de Despesa, Período de/até."""
+    """Filtros equivalentes à tela: Pesquisar, Tipo, Máquina, Fornecedor, Centro de Despesa, Período de/até."""
     sb = get_supabase()
 
     if maquina_id:
@@ -120,6 +121,8 @@ def listar_notas_fiscais(
         query = query.eq("tipo", tipo)
     if centro_despesa_id:
         query = query.eq("centro_despesa_id", centro_despesa_id)
+    if fornecedor_id:
+        query = query.eq("fornecedor_id", fornecedor_id)
     if data_inicio:
         query = query.gte("data_emissao", data_inicio.isoformat())
     if data_fim:
